@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Бонус: Динамічна таблиця</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f4f4f4; cursor: pointer; }
+        th:hover { background-color: #e2e2e2; }
+        button { padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Список персонажів (API)</h2>
+    <button id="loadBtn">Оновити дані</button> [cite: 49]
+
+    <table id="charTable">
+        <thead>
+            <tr>
+                <th id="sortName">Ім'я (сортувати)</th> [cite: 50]
+                <th id="sortAffil">Фракція (сортувати)</th> [cite: 51]
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td colspan="2">Натисніть "Оновити дані" для завантаження...</td></tr>
+        </tbody>
+    </table>
+
+    <script>
+    let characters = [];
+
+    function displayData(data) {
+        let rows = '';
+        data.forEach(item => {
+            rows += `<tr><td>${item.name}</td><td>${item.affiliation}</td></tr>`;
+        });
+        $('#charTable tbody').html(rows);
+    }
+
+    $('#loadBtn').click(function() {
+        $.getJSON('http://lab.vntu.org/api-server/lab7.php', function(data) {
+            characters = data;
+            displayData(characters);
+        });
+    });
+
+    $('#sortName').click(function() {
+        characters.sort((a, b) => a.name.localeCompare(b.name));
+        displayData(characters);
+    });
+
+    $('#sortAffil').click(function() {
+        characters.sort((a, b) => a.affiliation.localeCompare(b.affiliation));
+        displayData(characters);
+    });
+    </script>
+</body>
+</html>

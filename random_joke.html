@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Випадковий жарт - AJAX</title>
+</head>
+<body>
+    <h2>Жарт дня</h2>
+    <div id="demo" style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; min-height: 20px;">
+        Натисніть кнопку, щоб отримати жарт.
+    </div>
+    <button type="button" onclick="loadJoke()">Отримати жарт</button>
+
+    <script>
+        function loadJoke() {
+            var xhttp = new XMLHttpRequest(); // Створення об'єкта [cite: 9, 16]
+            xhttp.onreadystatechange = function() {
+                // Перевірка стану готовності (4) та статусу (200) [cite: 10, 19]
+                if (this.readyState == 4 && this.status == 200) {
+                    var jokes = this.responseText.split('\n');
+                    var randomLine = jokes[Math.floor(Math.random() * jokes.length)];
+                    // Оновлення вмісту без перезавантаження [cite: 22, 28]
+                    document.getElementById("demo").innerHTML = randomLine;
+                }
+            };
+            xhttp.open("GET", "jokes.txt", true); // Налаштування запиту [cite: 23]
+            xhttp.send(); // Відправка запиту [cite: 24]
+        }
+    </script>
+</body>
+</html>
